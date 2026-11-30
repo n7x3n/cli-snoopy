@@ -14,12 +14,14 @@ func HandleFlags() bool {
 	flag.Parse()
 	if *updateFlag {
 		githubData, err := VersionCheck()
-		if err == nil {
-			if githubData.TagName != CurrentVersion {
-				Updater(githubData)
-			} else {
-				fmt.Println("Already up to date")
-			}
+		if err != nil {
+			fmt.Printf("Failed to check version from github: %v\n", err)
+			return true
+		}
+		if githubData.TagName != CurrentVersion {
+			Updater(githubData)
+		} else {
+			fmt.Println("Already up to date")
 		}
 		return true
 	}

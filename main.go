@@ -48,11 +48,11 @@ func main() {
 				continue
 			}
 		} else {
+			if err := scanner.Err(); err != nil {
+				fmt.Println("Error reading input:", err)
+			}
 			fmt.Println("Exiting...")
 			return
-		}
-		if err := scanner.Err(); err != nil {
-			fmt.Println("Error reading input:", err)
 		}
 		if pick > 0 && pick <= len(asciiart.Gallery) {
 			artNumber := pick - 1
